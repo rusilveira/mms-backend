@@ -4,6 +4,8 @@ REST API for receiving, storing and retrieving environmental readings collected 
 
 > Part of the **[Smart Beehive Monitoring System](https://github.com/rusilveira/rusilveira#smart-beehive-monitoring-system)**: [sensor node](https://github.com/rusilveira/esp32-beehive-sensor-node-lora) · [LoRa link](https://github.com/rusilveira/esp32-lora-reliable-link) · [gateway](https://github.com/rusilveira/esp32-beehive-lora-gateway) · **API** · [dashboard](https://github.com/rusilveira/mms-frontend)
 
+> **TCC field campaign:** the complete system that ran in the field campaign (30/05 to 06/06/2026) is consolidated in [stingless-bee-iot](https://github.com/rusilveira/stingless-bee-iot), tag `v1.0-campanha`. The same API code is included there under `backend/`.
+
 ---
 
 ## Problem
