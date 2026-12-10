@@ -13,6 +13,30 @@ app.use((req, res, next) => {
   next();
 });
 
+// =====================================================
+// PROTECAO DAS ROTAS DE ESCRITA
+// ADMIN_TOKEN: obrigatorio para apagar dados. Sem ele, a rota DELETE fica desativada.
+// INGEST_API_KEY: opcional. Se definido, o gateway precisa enviar o header x-api-key.
+// =====================================================
+function exigirAdmin(req, res, next) {
+  const token = process.env.ADMIN_TOKEN;
+  if (!token) {
+    return res.status(403).json({ erro: "Rota desativada: ADMIN_TOKEN nao configurado." });
+  }
+  if (req.get("authorization") !== `Bearer ${token}`) {
+    return res.status(401).json({ erro: "Nao autorizado." });
+  }
+  next();
+}
+
+function exigirChaveIngestao(req, res, next) {
+  const chave = process.env.INGEST_API_KEY;
+  if (chave && req.get("x-api-key") !== chave) {
+    return res.status(401).json({ erro: "Chave de ingestao invalida." });
+  }
+  next();
+}
+
 app.get("/health", (req, res) => {
   res.status(200).json({
     status: "ok",
@@ -77,7 +101,7 @@ app.get("/api/readings", async (req, res) => {
   }
 });
 
-app.post("/api/readings", async (req, res) => {
+app.post("/api/readings", exigirChaveIngestao, async (req, res) => {
   try {
     const {
       colmeia_id,
@@ -244,7 +268,7 @@ app.get("/api/status", async (req, res) => {
   }
 });
 
-app.delete("/api/readings", async (req, res) => {
+app.delete("/api/readings", exigirAdmin, async (req, res) => {
   try {
     await pool.query("DELETE FROM readings");
     res.json({ mensagem: "Todos os dados foram apagados" });
